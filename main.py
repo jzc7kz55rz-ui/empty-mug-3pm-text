@@ -14,6 +14,13 @@ TEXT_FROM_THE_MUG = (
 TEXTING_LIMIT = 160
 
 
+def entry_text() -> str:
+    """Trim the plea and confirm it fits one short text."""
+    plea = TEXT_FROM_THE_MUG.strip()
+    assert 1 <= len(plea) <= TEXTING_LIMIT, "mug text over the limit"
+    return plea
+
+
 def deliver() -> None:
     """Drop the mug's plea where the afternoon judge will find it."""
     destination = Path("/output/entry.txt")
@@ -21,7 +28,7 @@ def deliver() -> None:
         destination.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
         destination = Path("entry.txt")
-    destination.write_text(TEXT_FROM_THE_MUG, encoding="utf-8")
+    destination.write_text(entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
